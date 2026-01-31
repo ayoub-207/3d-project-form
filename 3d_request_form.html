@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>3D Project Request</title>
+<style>
+body {font-family: Arial, sans-serif; background:#f5f5f5; direction:rtl; padding:20px;}
+form {background:#fff; max-width:700px; margin:auto; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2 {text-align:center; margin-bottom:20px;}
+label {display:block; margin-top:12px; font-weight:bold;}
+input, textarea, select {width:100%; padding:8px; margin-top:5px; border:1px solid #ccc; border-radius:5px;}
+button {margin-top:20px; width:100%; background:#1e88e5; color:white; padding:12px; font-size:16px; border:none; border-radius:6px; cursor:pointer;}
+button:hover {background:#1565c0;}
+.lang {font-size:13px; color:#555;}
+</style>
+</head>
+<body>
+
+<form action="upload_to_telegram.php" method="post" enctype="multipart/form-data">
+<h2>طلب مشروع 3D<br><span class="lang">3D Project Request Form | Formulaire de projet 3D</span></h2>
+
+<label>الاسم الكامل | Full Name | Nom complet</label>
+<input type="text" name="name" required>
+
+<label>البريد الإلكتروني | Email | Adresse e-mail</label>
+<input type="email" name="email" required>
+
+<label>رقم الهاتف | Phone | Numéro de téléphone</label>
+<input type="text" name="phone" required>
+
+<label>عنوان المشروع | Project Title | Titre du projet</label>
+<input type="text" name="title" required>
+
+<label>نوع المشروع | Project Type | Type de projet</label>
+<select name="type" required>
+  <option>3D Design | تصميم ثلاثي الأبعاد | Conception 3D</option>
+  <option>3D Printing | الطباعة ثلاثية الأبعاد | Impression 3D</option>
+  <option>Mechanical Part | قطعة ميكانيكية | Pièce mécanique</option>
+  <option>Art / Decoration | ديكور / فن | Art / Décoration</option>
+  <option>Other | آخر | Autre</option>
+</select>
+
+<label>وصف المشروع | Project Description | Description du projet</label>
+<textarea name="description" rows="5" required></textarea>
+
+<label>الميزانية المتوقعة | Estimated Budget | Budget estimé</label>
+<input type="text" name="budget">
+
+<label>المدة المطلوبة | Deadline | Délai souhaité</label>
+<input type="text" name="deadline">
+
+<label>ملفات الطباعة (STL, PDF, DOCX…) | Upload your files | Télécharger vos fichiers</label>
+<input type="file" name="files[]" multiple>
+
+<button type="submit">إرسال الطلب | Submit Request | Envoyer la demande</button>
+</form>
+
+</body>
+</html>
